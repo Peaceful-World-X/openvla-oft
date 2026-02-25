@@ -1,25 +1,48 @@
-# Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success
+# 优化视觉-语言-动作模型：提升速度和成功率
 
-**Project website: https://openvla-oft.github.io/**
+**项目网站： [https://openvla-oft.github.io/](https://openvla-oft.github.io/)**
 
-**Paper: https://arxiv.org/abs/2502.19645**
+**论文链接： [https://arxiv.org/abs/2502.19645](https://arxiv.org/abs/2502.19645)**
 
-**Summary video: https://youtu.be/T3Zkkr_NTSA**
+**概要视频： [https://youtu.be/T3Zkkr\_NTSA](https://youtu.be/T3Zkkr_NTSA)**
 
-## System Requirements
+## 系统要求
 
-Inference:
-* 1 GPU with ~16 GB VRAM for LIBERO sim benchmark tasks
-* 1 GPU with ~18 GB VRAM for ALOHA robot tasks
+推理：
 
-Training:
-* Between 1-8 GPUs with 27-80 GB, depending on the desired training setup (with default bfloat16 data type). See [this FAQ on our project website](https://openvla-oft.github.io/#train-compute) for details.
+*   用于 LIBERO 模拟基准测试任务的 1 个 GPU，配备约 16 GB 显存
+*   用于 ALOHA 机器人任务的 1 个 GPU，配备约 18 GB 显存
 
-## Quick Start
+训练：
 
-First, set up a conda environment (see instructions in [SETUP.md](SETUP.md)).
+*   根据所需的训练设置（默认数据类型为 bfloat16），需要 1 到 8 个 GPU，显存容量为 27 到 80 GB。详情请参阅[我们项目网站上的常见问题解答](https://openvla-oft.github.io/#train-compute) 。
 
-Then, run the Python script below to download a pretrained OpenVLA-OFT checkpoint and run inference to generate an action chunk:
+## 快速入门
+
+首先，设置 conda 环境。
+
+```bash
+# Create and activate conda environment
+conda create -n openvla-oft python=3.10 -y
+conda activate openvla-oft
+
+# Install PyTorch
+# Use a command specific to your machine: https://pytorch.org/get-started/locally/
+pip3 install torch torchvision torchaudio
+
+# Clone openvla-oft repo and pip install to download dependencies
+git clone https://github.com/moojink/openvla-oft.git
+cd openvla-oft
+pip install -e .
+
+# Install Flash Attention 2 for training (https://github.com/Dao-AILab/flash-attention)
+#   =>> If you run into difficulty, try `pip cache remove flash_attn` first
+pip install packaging ninja
+ninja --version; echo $?  # Verify Ninja --> should return exit code "0"
+pip install "flash-attn==2.5.5" --no-build-isolation
+```
+
+然后，运行以下 Python 脚本以下载预训练的 OpenVLA-OFT 检查点并运行推理以生成动作块：
 
 ```python
 import pickle
@@ -69,23 +92,23 @@ for act in actions:
     print(act)
 ```
 
-## Installation
+## 安装
 
-See [SETUP.md](SETUP.md) for instructions on setting up the conda environment.
+有关设置 conda 环境的说明，请参阅 [SETUP.md](SETUP.md) 。
 
-## Training and Evaluation
+## 培训与评估
 
-See [LIBERO.md](LIBERO.md) for fine-tuning/evaluating on LIBERO simulation benchmark task suites.
+有关 LIBERO 仿真基准任务套件的微调/评估，请参阅 [LIBERO.md](LIBERO.md) 。
 
-See [ALOHA.md](ALOHA.md) for fine-tuning/evaluating on real-world ALOHA robot tasks.
+请参阅 [ALOHA.md](ALOHA.md) ，了解如何在真实世界的 ALOHA 机器人任务上进行微调/评估。
 
-## Support
+## 支持
 
-If you run into any issues, please open a new GitHub issue. If you do not receive a response within 2 business days, please email Moo Jin Kim (moojink@cs.stanford.edu) to bring the issue to his attention.
+如果您遇到任何问题，请在 GitHub 上创建一个新的 issue。如果您在 2 个工作日内没有收到回复，请发送电子邮件至 Moo Jin Kim（ [moojink@cs.stanford.edu](mailto:moojink@cs.stanford.edu) ）让他注意到该问题。
 
-## Citation
+## 引用
 
-If you use our code in your work, please cite [our paper](https://arxiv.org/abs/2502.19645):
+如果您在工作中使用了我们的代码，请引用[我们的论文](https://arxiv.org/abs/2502.19645) ：
 
 ```bibtex
 @article{kim2025fine,
